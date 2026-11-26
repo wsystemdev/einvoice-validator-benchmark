@@ -42,7 +42,7 @@ def input_for(tool, m):
 
 
 def env_info(images):
-    info = dict(date_utc=datetime.datetime.utcnow().isoformat() + "Z", date_local=datetime.datetime.now().astimezone().isoformat(),
+    info = dict(date_utc=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ"), date_local=datetime.datetime.now().astimezone().isoformat(),
                 host=platform.platform(), python=platform.python_version(), nproc=os.cpu_count())
     try:
         info["cpu_model"] = [l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")][0]

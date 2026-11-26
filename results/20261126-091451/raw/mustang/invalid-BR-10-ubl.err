@@ -1,5 +1,0 @@
-[main] INFO com.helger.schematron.xslt.SchematronResourceXSLTCache - Compiling XSLT instance [cpPath=/xslt/en16931schematron/EN16931-UBL-validation.xslt; urlResolved=true; URL=jar:file:/opt/mustang.jar!/xslt/en16931schematron/EN16931-UBL-validation.xslt]
-[main] INFO com.helger.schematron.api.xslt.AbstractSchematronXSLTBasedResource - Applying Schematron XSLT on XML instance
-[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert [BR-10]-An Invoice shall contain the Buyer postal address (BG-8).
-[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 24: [BR-10]-An Invoice shall contain the Buyer postal address (BG-8). [ID BR-10] from /xslt/en16931schematron/EN16931-UBL-validation.xslt)
-[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Parsed PDF:absent XML:invalid Signature:null Checksum:280A70D7BA4892AE89A0D8180F6AAC88B927BFCF Profile:urn:cen.eu:en16931:2017 Version:2 Took:1649ms Errors:[24] ErrorIDs: [BR-10]

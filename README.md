@@ -25,7 +25,7 @@ All local tools run with `--network none`. Other validators were considered; onl
 
 ## Corpus
 
-**279 files**: 86 official KoSIT XRechnung test instances, 27 official CEN EN 16931 examples, 3 Mustang test files, and 163 synthetic files (valid, known-invalid with expected rule ids, schema/format failures, 12 ZUGFeRD/Factur-X PDFs). UBL and CII, XRechnung and generic EN 16931. Licences: official files keep Apache-2.0 (KoSIT, Mustang) or EUPL-1.2 (CEN); synthetic files and code are Apache-2.0. All data is fictional; there is no customer data. Details, sources and licence texts: `docs/CORPUS.md`, `corpus/LICENSES/`, `corpus/manifest.json`.
+**279 files**: 86 official KoSIT XRechnung test instances, 27 official CEN EN 16931 examples, 3 Mustang test files, and 163 synthetic files (valid, known-invalid with expected rule ids, schema/format failures, 12 ZUGFeRD/Factur-X PDFs). UBL and CII, XRechnung and generic EN 16931. Licences: official files keep Apache-2.0 (KoSIT, Mustang) or EUPL-1.2 (CEN, distributed under EUPL-1.2 as published); synthetic files and code are Apache-2.0. Synthetic invoices are fictional (reserved `.example` parties). Official files are copied unchanged from their upstream test suites and are published samples that may name real organisations. None of the files is W System customer data. The 12 ZUGFeRD/Factur-X PDFs are our synthetic CII embedded with Mustang 2.26.0 into Mustang's sample PDF/A-3 carrier; the visible page is that carrier invoice, not the embedded XML, so they test PDF extraction, not a visually consistent Factur-X document. Details: `docs/CORPUS.md`, `corpus/LICENSES/`, `corpus/manifest.json`.
 
 Official sources contain almost no full-document *negative* test files, so the known-invalid files are synthetic: one deliberate rule violation each, rendered to UBL and CII by `tools/synth.py`. How expected results were set, and what we corrected after a first run: `docs/LABEL_REVIEW.md`.
 
@@ -87,7 +87,7 @@ Mustang has no daemon or batch mode in its CLI, so it only appears in the cold t
 
 ### Message quality
 
-For the rule that is actually broken (the expected rule ids), share of reported messages that have each property. The properties were fixed before the run. Fix hints and line numbers are things the W System output is designed to provide, so this table favours it by construction; read it as a feature comparison, not a quality ranking.
+For the rule that is actually broken (the expected rule ids), share of reported messages that have each property. The properties and the detectors were fixed before the run (`harness/report.py`, `harness/parsers.py`): a "fix hint" is the presence of a `fix` / `explain.fix` field (only the W System JSON has one, so KoSIT and Mustang score 0% here); a "line number" is a parsed line field; "English" means the text does not match a short German-function-word regex. Read the table as a documented feature checklist, not as a ranked quality score. Fix hints and line numbers are features the W System output is designed to provide.
 
 | Property of the message for the broken rule | KoSIT (n=120) | Mustang (n=115) | W System image (n=120) | W System API (n=12) |
 |---|---:|---:|---:|---:|
@@ -112,6 +112,7 @@ For the rule that is actually broken (the expected rule ids), share of reported 
 
 - Cold: one process per file, timed inside the container with `date +%s%N` (JVM or Python start-up included; container start excluded). 3 repetitions per file; all repetitions pooled.
 - Warm: KoSIT daemon, HTTP on localhost, 3 passes, first pass dropped; W System image, one process validating the whole corpus, per-file time as reported by the tool (first file of each pass dropped); W System API, one request per file.
+- The API accuracy table is 15/15; the API latency row is n=14 because one file (`format-FMT-wrong-root`) returned HTTP 400, and only HTTP 200 responses are timed.
 - The test machine is shared and not isolated (load average at start/end is in the report). Absolute numbers are indicative; compare tools within one run.
 - The harness gives every file run a hard timeout (180 s by default, a timeout scores as no result). No file in the corpus is pathological (the heaviest synthetic file has 50 lines) and the slowest run in the published results took 6.2 s, so no timeout was hit. Inputs designed to stress a validator (for example very many lines) are deliberately not part of the timing set.
 
