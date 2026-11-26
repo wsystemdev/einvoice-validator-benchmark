@@ -191,11 +191,18 @@ def parse_all(outdir, cases, tools):
     for tool in tools:
         if tool == "api":
             res["api"] = {}
+            try: api_status = {r["id"]: r["status"] for r in json.loads((outdir / "meta.json").read_text()).get("warm", {}).get("api", [])}
+            except Exception: api_status = {}
             for m in cases:
                 p = outdir / "raw" / "api" / (m["id"] + ".json")
                 if not p.exists(): continue
                 try:
-                    j = json.loads(p.read_text()); r = parsers.parse_wsys_obj(j)
+                    j = json.loads(p.read_text())
+                    if api_status.get(m["id"]) in (400, 415, 422) and "error" in j:
+                        # the API rejects input it cannot treat as an invoice with an HTTP 4xx error: a rejection, not a crash
+                        r = dict(verdict="invalid", errors=[parsers._msg("", j.get("message", ""))], warnings=[], note="HTTP %s %s" % (api_status[m["id"]], j.get("error")))
+                    else:
+                        r = parsers.parse_wsys_obj(j)
                 except Exception as e:
                     r = dict(verdict="crash", errors=[], warnings=[], note=str(e)[:100])
                 res["api"][m["id"]] = r
@@ -270,6 +277,7 @@ def main():
     (outdir / "results.json").write_text(json.dumps(results, indent=1))
     md = report.build(cases, results, timings, meta, subset)
     (outdir / "REPORT.md").write_text(md)
+    (outdir / "cases.csv").write_text(report.per_case_csv([t for t in ("kosit", "mustang", "wsv", "api") if t in results], cases, results))
     print("wrote", outdir / "REPORT.md")
 
 
