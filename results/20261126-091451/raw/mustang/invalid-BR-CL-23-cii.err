@@ -1,0 +1,61 @@
+[main] INFO com.helger.schematron.xslt.SchematronResourceXSLTCache - Compiling XSLT instance [cpPath=/xslt/ZF_250/FACTUR-X_EN16931.xslt; urlResolved=true; URL=jar:file:/opt/mustang.jar!/xslt/ZF_250/FACTUR-X_EN16931.xslt]
+[main] INFO com.helger.schematron.api.xslt.AbstractSchematronXSLTBasedResource - Applying Schematron XSLT on XML instance
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert 
+	[PEPPOL-EN16931-R008]-Document MUST not contain empty elements. (still status warning)
+[main] WARN org.mustangproject.validator.ZUGFeRDValidator - Warning 4: 
+	[PEPPOL-EN16931-R008]-Document MUST not contain empty elements. (still status warning) [ID PEPPOL-EN16931-R008] from /xslt/ZF_250/FACTUR-X_EN16931.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert 
+	Value of '@unitCode' is not allowed.
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 4: 
+	Value of '@unitCode' is not allowed. [ID FX-SCH-A-000613] from /xslt/ZF_250/FACTUR-X_EN16931.xslt)
+[main] INFO com.helger.schematron.xslt.SchematronResourceXSLTCache - Compiling XSLT instance [cpPath=/xslt/XP_Z12_012/20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xsl; urlResolved=true; URL=jar:file:/opt/mustang.jar!/xslt/XP_Z12_012/20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xsl]
+[main] INFO com.helger.schematron.api.xslt.AbstractSchematronXSLTBasedResource - Applying Schematron XSLT on XML instance
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert 
+        BR-FR-05/BT-22 : La mention relative aux frais de recouvrement (code PMT) est absente. Elle est obligatoire dans les notes (BG-1).
+      
+[main] WARN org.mustangproject.validator.ZUGFeRDValidator - Warning 4: 
+        BR-FR-05/BT-22 : La mention relative aux frais de recouvrement (code PMT) est absente. Elle est obligatoire dans les notes (BG-1).
+       [ID BR-FR-05_BT-22_PMT] from /xslt/XP_Z12_012/20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xsl)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert 
+        BR-FR-05/BT-22 : La mention relative aux pénalités de retard (code PMD) est absente. Elle est obligatoire dans les notes (BG-1).
+      
+[main] WARN org.mustangproject.validator.ZUGFeRDValidator - Warning 4: 
+        BR-FR-05/BT-22 : La mention relative aux pénalités de retard (code PMD) est absente. Elle est obligatoire dans les notes (BG-1).
+       [ID BR-FR-05_BT-22_PMD] from /xslt/XP_Z12_012/20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xsl)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert 
+        BR-FR-05/BT-22 : La mention relative à l’escompte ou à son absence (code AAB) est absente. Elle est obligatoire dans les notes (BG-1).
+      
+[main] WARN org.mustangproject.validator.ZUGFeRDValidator - Warning 4: 
+        BR-FR-05/BT-22 : La mention relative à l’escompte ou à son absence (code AAB) est absente. Elle est obligatoire dans les notes (BG-1).
+       [ID BR-FR-05_BT-22_AAB] from /xslt/XP_Z12_012/20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xsl)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert 
+        BR-FR-08/BT-23 : La valeur du mode de facturation (ram:ID) n’est pas autorisée. Valeurs acceptées : B1, S1, M1, B2, S2, M2, B4, S4, M4, S5, S6, B7, S7.
+        Valeur actuelle : "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0".
+        Veuillez utiliser une valeur conforme à la liste des modes de facturation autorisés.
+      
+[main] WARN org.mustangproject.validator.ZUGFeRDValidator - Warning 4: 
+        BR-FR-08/BT-23 : La valeur du mode de facturation (ram:ID) n’est pas autorisée. Valeurs acceptées : B1, S1, M1, B2, S2, M2, B4, S4, M4, S5, S6, B7, S7.
+        Valeur actuelle : "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0".
+        Veuillez utiliser une valeur conforme à la liste des modes de facturation autorisés.
+       [ID BR-FR-08_BT-23] from /xslt/XP_Z12_012/20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xsl)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert 
+        BR-FR-10/BT-30 : Le SIREN du vendeur (ram:ID) est obligatoire et doit être composé exactement de 9 chiffres. Valeur actuelle : "".
+        Veuillez renseigner un identifiant SIREN valide.
+      
+[main] WARN org.mustangproject.validator.ZUGFeRDValidator - Warning 4: 
+        BR-FR-10/BT-30 : Le SIREN du vendeur (ram:ID) est obligatoire et doit être composé exactement de 9 chiffres. Valeur actuelle : "".
+        Veuillez renseigner un identifiant SIREN valide.
+       [ID BR-FR-10_BT-30] from /xslt/XP_Z12_012/20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xsl)
+[main] INFO com.helger.schematron.xslt.SchematronResourceXSLTCache - Compiling XSLT instance [cpPath=/xslt/XR_30/XRechnung-CII-validation.xslt; urlResolved=true; URL=jar:file:/opt/mustang.jar!/xslt/XR_30/XRechnung-CII-validation.xslt]
+[main] WARN com.helger.xml.transform.LoggingTransformErrorListener - [warn] Transformation warning (net.sf.saxon.trans.XPathException: A function that computes atomic values should use xsl:sequence rather than xsl:value-of)
+[main] WARN com.helger.xml.transform.LoggingTransformErrorListener - [warn] Transformation warning (net.sf.saxon.trans.XPathException: A function that computes atomic values should use xsl:sequence rather than xsl:value-of)
+[main] INFO com.helger.schematron.api.xslt.AbstractSchematronXSLTBasedResource - Applying Schematron XSLT on XML instance
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert [BR-DE-21] Das Element "Specification identifier" (BT-24) soll syntaktisch der Kennung des Standards XRechnung entsprechen.
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Notice 27: [BR-DE-21] Das Element "Specification identifier" (BT-24) soll syntaktisch der Kennung des Standards XRechnung entsprechen. [ID BR-DE-21] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert 
+        [BR-DE-TMP-32] Eine Rechnung sollte zur Angabe des Liefer-/Leistungsdatums entweder BT-72 "Actual delivery date", BG-14 "Invoicing period" oder in jeder Rechnungsposition BG-26 "Invoice line period" enthalten.
+      
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Notice 27: 
+        [BR-DE-TMP-32] Eine Rechnung sollte zur Angabe des Liefer-/Leistungsdatums entweder BT-72 "Actual delivery date", BG-14 "Invoicing period" oder in jeder Rechnungsposition BG-26 "Invoice line period" enthalten.
+       [ID BR-DE-TMP-32] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Parsed PDF:absent XML:invalid Signature:null Checksum:2245C212C9C830AC9BB72B770B7CE0C0CA7D7DAB Profile:urn:cen.eu:en16931:2017 Version:2 Took:1791ms Errors:[4,4,4,4,4,4,4,27,27] ErrorIDs: [PEPPOL-EN16931-R008,FX-SCH-A-000613,BR-FR-05_BT-22_PMT,BR-FR-05_BT-22_PMD,BR-FR-05_BT-22_AAB,BR-FR-08_BT-23,BR-FR-10_BT-30,BR-DE-21,BR-DE-TMP-32]

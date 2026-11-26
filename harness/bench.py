@@ -14,7 +14,8 @@ sys.path.insert(0, str(ROOT / "harness"))
 import parsers, report  # noqa: E402
 
 DOCKER = shlex.split(os.environ.get("DOCKER", "docker"))
-WSV_IMAGE = "ghcr.io/wsystemdev/einvoice-validator@sha256:515402cc3d8673f2bd1177953bdee2b1a9b0dc48abbcda0bc94d8be6909532b9"  # = :0.1.0-beta.2
+WSV_IMAGE_PINNED = "ghcr.io/wsystemdev/einvoice-validator@sha256:515402cc3d8673f2bd1177953bdee2b1a9b0dc48abbcda0bc94d8be6909532b9"  # = :0.1.0-beta.2
+WSV_IMAGE = os.environ.get("WSV_IMAGE", WSV_IMAGE_PINNED)  # override to benchmark another build (e.g. a locally built pre-release image); not pulled
 IMAGES = {"kosit": "einvoice-bench/kosit:local", "mustang": "einvoice-bench/mustang:local", "wsv": WSV_IMAGE}
 API_URL = "https://api.wsystem.dev/einvoice/validate"
 DAEMON_PORT = 18080
@@ -60,6 +61,8 @@ def env_info(images):
     info["kosit_validator"] = "1.6.3 (standalone jar) + XRechnung configuration 3.0.2 release 2026-08-31"
     info["mustang"] = "Mustang-CLI 2.26.0"
     info["wsv"] = docker("run", "--rm", WSV_IMAGE, "version").stdout.strip()
+    if WSV_IMAGE != WSV_IMAGE_PINNED:
+        info["wsv_prerelease"] = info["wsv"]
     return info
 
 
@@ -71,7 +74,8 @@ def prepare_images(tools):
     if "mustang" in tools:
         subprocess.check_call(DOCKER + ["build", "-q", "-t", IMAGES["mustang"], "-f", "harness/docker/Dockerfile.mustang", "."], cwd=ROOT)
     if "wsv" in tools:
-        subprocess.check_call(DOCKER + ["pull", "-q", WSV_IMAGE])
+        if WSV_IMAGE == WSV_IMAGE_PINNED:
+            subprocess.check_call(DOCKER + ["pull", "-q", WSV_IMAGE])
 
 
 def run_cli(tool, cases, reps, outdir):

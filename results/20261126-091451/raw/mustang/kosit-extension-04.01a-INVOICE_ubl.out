@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<validation filename="04.01a-INVOICE_ubl.xml" datetime="2026-11-26 08:16:48">
+  <xml>
+    <info>
+      <version>2</version>
+      <profile>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0</profile>
+      <validator version="2.26.0"/>
+      <rules>
+        <fired>30</fired>
+        <failed>1</failed>
+      </rules>
+      <duration unit="ms">1614</duration>
+    </info>
+    <messages>
+      <warning type="24" location="/*:Invoice[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:Invoice-2'][1]" criterion="not((cac:InvoiceLine|cac:CreditNoteLine)/cac:SubInvoiceLine)">[UBL-CR-646]-A UBL invoice should not include the InvoiceLine SubInvoiceLine [ID UBL-CR-646] from /xslt/en16931schematron/EN16931-UBL-validation.xslt)</warning> 
+    </messages>
+    <summary status="valid"/>
+  </xml>
+  <messages></messages>
+  <summary status="valid"/>
+</validation>
+

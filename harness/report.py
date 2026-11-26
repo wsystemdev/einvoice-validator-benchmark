@@ -167,7 +167,12 @@ def build(cases, results, timings, meta, subset):
     env = meta["env"]
     o = []
     A = o.append
+    if env.get("wsv_prerelease"):
+        TOOL_LABEL["wsv"] = "W System free validator image PRE-RELEASE build (%s)" % env["wsv_prerelease"]
+        SHORT["wsv"] = "W System image (pre-release)"
     A("# Benchmark report\n")
+    if env.get("wsv_prerelease"):
+        A("> **PRE-RELEASE BUILD, not the released image.** Only the W System image was run, with a locally built, unreleased image (%s). Numbers for the released image are in the run1 folder. Latencies are from a different, loaded session: do not compare them across runs.\n" % env["wsv_prerelease"])
     A("Run: %s (local time), repo commit `%s`, %d repetition(s) per file for CLI latency.\n" % (env["date_local"], env.get("git_commit", ""), meta["reps"]))
     A("## Environment\n")
     A("- CPU: %s, %s logical cores, %s GB RAM; kernel/host: %s" % (env.get("cpu_model"), env.get("nproc"), env.get("mem_gb"), env.get("host")))

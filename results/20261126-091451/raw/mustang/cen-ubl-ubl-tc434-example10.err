@@ -1,0 +1,4 @@
+[main] INFO com.helger.schematron.xslt.SchematronResourceXSLTCache - Compiling XSLT instance [cpPath=/xslt/en16931schematron/EN16931-UBL-validation.xslt; urlResolved=true; URL=jar:file:/opt/mustang.jar!/xslt/en16931schematron/EN16931-UBL-validation.xslt]
+[main] INFO com.helger.schematron.api.xslt.AbstractSchematronXSLTBasedResource - Applying Schematron XSLT on XML instance
+[main] WARN org.mustangproject.validator.ZUGFeRDValidator - Warning 10: Arithmetical issue:Payable total in XML is 250.33, but calculated total is 483.49 with tax basis 449.56 and with positions 449.56 = 19.90 + 9.85 + 8.29 + 14.46 + 35.00 + 35.00 + 10.65 + 1.55 + 14.37 + 8.29 + 16.58 + 9.95 + 3.30 + 10.80 + 3.90 + 7.60 + 9.34 + 18.63 + 102.12 + 109.98
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Parsed PDF:absent XML:valid Signature:null Checksum:A077C2B26C72A1B8A207D49F1AFAC726B30793E8 Profile:urn:cen.eu:en16931:2017 Version:2 Took:1463ms Errors:[10] ErrorIDs: []

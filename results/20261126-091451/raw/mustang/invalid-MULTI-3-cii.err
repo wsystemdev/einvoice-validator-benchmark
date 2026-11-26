@@ -1,0 +1,15 @@
+[main] INFO com.helger.schematron.xslt.SchematronResourceXSLTCache - Compiling XSLT instance [cpPath=/xslt/en16931schematron/EN16931-CII-validation.xslt; urlResolved=true; URL=jar:file:/opt/mustang.jar!/xslt/en16931schematron/EN16931-CII-validation.xslt]
+[main] INFO com.helger.schematron.api.xslt.AbstractSchematronXSLTBasedResource - Applying Schematron XSLT on XML instance
+[main] INFO com.helger.schematron.xslt.SchematronResourceXSLTCache - Compiling XSLT instance [cpPath=/xslt/XR_30/XRechnung-CII-validation.xslt; urlResolved=true; URL=jar:file:/opt/mustang.jar!/xslt/XR_30/XRechnung-CII-validation.xslt]
+[main] WARN com.helger.xml.transform.LoggingTransformErrorListener - [warn] Transformation warning (net.sf.saxon.trans.XPathException: A function that computes atomic values should use xsl:sequence rather than xsl:value-of)
+[main] WARN com.helger.xml.transform.LoggingTransformErrorListener - [warn] Transformation warning (net.sf.saxon.trans.XPathException: A function that computes atomic values should use xsl:sequence rather than xsl:value-of)
+[main] INFO com.helger.schematron.api.xslt.AbstractSchematronXSLTBasedResource - Applying Schematron XSLT on XML instance
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert [BR-DE-1] Eine Rechnung (INVOICE) muss Angaben zu "PAYMENT INSTRUCTIONS" (BG-16) enthalten.
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 27: [BR-DE-1] Eine Rechnung (INVOICE) muss Angaben zu "PAYMENT INSTRUCTIONS" (BG-16) enthalten. [ID BR-DE-1] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert [BR-DE-15] Das Element "Buyer reference" (BT-10) muss übermittelt werden.
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 27: [BR-DE-15] Das Element "Buyer reference" (BT-10) muss übermittelt werden. [ID BR-DE-15] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert [BR-DE-2] Die Gruppe "SELLER CONTACT" (BG-6) muss übermittelt werden.
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 27: [BR-DE-2] Die Gruppe "SELLER CONTACT" (BG-6) muss übermittelt werden. [ID BR-DE-2] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert [BR-DE-3] Das Element "Seller city" (BT-37) muss übermittelt werden.
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 27: [BR-DE-3] Das Element "Seller city" (BT-37) muss übermittelt werden. [ID BR-DE-3] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Parsed PDF:absent XML:invalid Signature:null Checksum:D767A8BBA7866DEF63B567CBDAE45FC0C3EB908F Profile:urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0 Version:2 Took:1338ms Errors:[27,27,27,27] ErrorIDs: [BR-DE-1,BR-DE-15,BR-DE-2,BR-DE-3]

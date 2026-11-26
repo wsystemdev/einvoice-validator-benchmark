@@ -1,0 +1,23 @@
+{
+  "validator": {
+    "name": "W System e-invoice validator",
+    "edition": "free",
+    "version": "0.1.0"
+  },
+  "rule_pack": "2026.11.1",
+  "checked": 1,
+  "failed": 1,
+  "disclaimer": "Technical check against the official EN 16931 / XRechnung rule sets. A technically valid file is not tax or legal advice. Peppol BIS 3 specific rules are not checked.",
+  "files": [
+    {
+      "valid": false,
+      "input_error": "PDF has no embedded files: this is not a ZUGFeRD/Factur-X/XRechnung hybrid invoice",
+      "error_count": 1,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": [],
+      "file": "/corpus/synthetic/pdf/pdf-no-embedded-xml.pdf",
+      "status": "not checked"
+    }
+  ]
+}

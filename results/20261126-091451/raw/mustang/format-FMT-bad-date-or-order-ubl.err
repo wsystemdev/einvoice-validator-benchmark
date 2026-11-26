@@ -1,0 +1,19 @@
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 18: schema validation fails:org.xml.sax.SAXParseException; lineNumber: 6; columnNumber: 44; cvc-datatype-valid.1.2.1: '14.03.2026' is not a valid value for 'date'.
+[main] INFO com.helger.schematron.xslt.SchematronResourceXSLTCache - Compiling XSLT instance [cpPath=/xslt/en16931schematron/EN16931-UBL-validation.xslt; urlResolved=true; URL=jar:file:/opt/mustang.jar!/xslt/en16931schematron/EN16931-UBL-validation.xslt]
+[main] INFO com.helger.schematron.api.xslt.AbstractSchematronXSLTBasedResource - Applying Schematron XSLT on XML instance
+[main] INFO com.helger.schematron.xslt.SchematronResourceXSLTCache - Compiling XSLT instance [cpPath=/xslt/XR_30/XRechnung-UBL-validation.xslt; urlResolved=true; URL=jar:file:/opt/mustang.jar!/xslt/XR_30/XRechnung-UBL-validation.xslt]
+[main] WARN com.helger.xml.transform.LoggingTransformErrorListener - [warn] Transformation warning (net.sf.saxon.trans.XPathException: A function that computes atomic values should use xsl:sequence rather than xsl:value-of)
+[main] WARN com.helger.xml.transform.LoggingTransformErrorListener - [warn] Transformation warning (net.sf.saxon.trans.XPathException: A function that computes atomic values should use xsl:sequence rather than xsl:value-of)
+[main] INFO com.helger.schematron.api.xslt.AbstractSchematronXSLTBasedResource - Applying Schematron XSLT on XML instance
+[main] WARN org.mustangproject.ZUGFeRD.ZUGFeRDInvoiceImporter - Failed to parse date 14.03.2026 with pattern yyyy-MM-dd
+java.text.ParseException: Unparseable date: "14.03.2026"
+	at java.base/java.text.DateFormat.parse(Unknown Source)
+	at org.mustangproject.ZUGFeRD.ZUGFeRDInvoiceImporter.parseDate(ZUGFeRDInvoiceImporter.java:1436)
+	at org.mustangproject.ZUGFeRD.ZUGFeRDInvoiceImporter.extractInto(ZUGFeRDInvoiceImporter.java:700)
+	at org.mustangproject.validator.XMLValidator.checkArithmetics(XMLValidator.java:463)
+	at org.mustangproject.validator.XMLValidator.validate(XMLValidator.java:413)
+	at org.mustangproject.validator.ZUGFeRDValidator.internalValidate(ZUGFeRDValidator.java:195)
+	at org.mustangproject.validator.ZUGFeRDValidator.validate(ZUGFeRDValidator.java:250)
+	at org.mustangproject.commandline.Main.performValidate(Main.java:526)
+	at org.mustangproject.commandline.Main.main(Main.java:483)
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Parsed PDF:absent XML:invalid Signature:null Checksum:E7F5C07C41C309A7C4E37284DA9C65A702070189 Profile:urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0 Version:2 Took:1534ms Errors:[18] ErrorIDs: []

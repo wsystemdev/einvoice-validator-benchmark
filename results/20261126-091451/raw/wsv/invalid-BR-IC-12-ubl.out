@@ -1,0 +1,133 @@
+{
+  "validator": {
+    "name": "W System e-invoice validator",
+    "edition": "free",
+    "version": "0.1.0"
+  },
+  "rule_pack": "2026.11.1",
+  "checked": 1,
+  "failed": 1,
+  "disclaimer": "Technical check against the official EN 16931 / XRechnung rule sets. A technically valid file is not tax or legal advice. Peppol BIS 3 specific rules are not checked.",
+  "files": [
+    {
+      "valid": false,
+      "error_count": 1,
+      "warning_count": 0,
+      "container": "xml",
+      "syntax": "ubl",
+      "document_type": "ubl_inv",
+      "customization_id": "urn:cen.eu:en16931:2017",
+      "profile": "EN 16931",
+      "notes": [],
+      "checked": {
+        "xsd": true,
+        "EN16931": true,
+        "XRechnung": false,
+        "PeppolBIS3": false,
+        "SK_national": false,
+        "NO_national": false
+      },
+      "errors": [
+        {
+          "rule_id": "BR-IC-12",
+          "severity": "error",
+          "ruleset": "EN16931",
+          "message": "In an Invoice with a VAT breakdown (BG-23) where the VAT category code (BT-118) is \"Intra-community supply\" the Deliver to country code (BT-80) shall not be blank.",
+          "location": "/Q{urn:oasis:names:specification:ubl:schema:xsd:Invoice-2}Invoice[1]",
+          "business_terms": [
+            "BG-23",
+            "BT-118",
+            "BT-80"
+          ],
+          "explain": {
+            "what": "An intra-EU supply needs the deliver-to country.",
+            "field": "Deliver-to country code (BT-80)",
+            "json_field": null,
+            "fix": "Add the deliver-to country code."
+          },
+          "error_class": "business_rule",
+          "de_vat_items": [
+            {
+              "business_term": "BG-23",
+              "provision": "§ 14 Abs. 4 Satz 1 Nr. 8 UStG",
+              "item": "VAT amount",
+              "conditional": false
+            },
+            {
+              "business_term": "BT-118",
+              "provision": "§ 14 Abs. 4 Satz 1 Nr. 8 UStG",
+              "item": "VAT rate",
+              "conditional": false
+            }
+          ],
+          "line": 2
+        }
+      ],
+      "warnings": [],
+      "rule_versions": {
+        "EN16931": "CEN 1.3.16 (via KoSIT config 2026-08-31)",
+        "XRechnung": "3.0.2 (KoSIT config 2026-08-31, Schematron 2.4.0)"
+      },
+      "sources": {
+        "EN16931": "CEN/TC 434 EN 16931 validation artefacts (EUPL-1.2) https://github.com/ConnectingEurope/eInvoicing-EN16931",
+        "XRechnung": "KoSIT XRechnung validator configuration (Apache-2.0) https://github.com/itplr-kosit/validator-configuration-xrechnung"
+      },
+      "disclaimer": "Technical check against the official EN 16931 / XRechnung rule sets. A technically valid file is not tax or legal advice. Peppol BIS 3 specific rules (PEPPOL-EN16931-*) are not checked yet.",
+      "ms": 344,
+      "format_error_count": 0,
+      "business_rule_error_count": 1,
+      "germany": {
+        "applies": true,
+        "seller_country": "FR",
+        "buyer_country": "DE",
+        "de_vat_status": "business_rule_errors_only",
+        "explanation": "No format error, only business-rule errors. Under the BMF letter such a file is in principle still an e-invoice for VAT purposes, and it is a content error only if a VAT-mandatory item (section 14(4) UStG) is affected. 1 error touches a business term that the KoSIT/FeRD table maps to a VAT-mandatory item (see de_vat_items on each error), so this is likely a content error in the VAT sense. Technically it is not a valid EN 16931 invoice, so the recipient's system may still reject it: fix the errors before sending.",
+        "vat_mandatory_fields_checked": true,
+        "vat_mandatory_affected": true,
+        "vat_mandatory_error_count": 1,
+        "vat_mandatory_unconditional_error_count": 1,
+        "vat_mandatory_provisions": [
+          "§ 14 Abs. 4 Satz 1 Nr. 8 UStG"
+        ],
+        "errors_without_business_terms": 0,
+        "vat_mandatory_warning_count": 0,
+        "mapping": "W System DE VAT-item map 2026-10-27 (KoSIT/FeRD table 2025-07-25)",
+        "mapping_source": "KoSIT / FeRD / AWV mapping table 'Pflichtangaben nach UStG und EN16931' (25 Jul 2025), https://xeinkauf.de/xrechnung/ustg",
+        "note": "Each error's business terms are matched against the KoSIT/FeRD mapping of the VAT-mandatory items (sections 14(4), 14a, 22c UStG). Errors whose rule text names no business term can't be matched; check those yourself. Not tax advice.",
+        "source": "BMF letter of 15 Oct 2026 on B2B e-invoicing, Rn. 22-23 (see https://wsystem.dev/germany-bmf-letter-15-october-2026-e-invoicing)"
+      },
+      "france": {
+        "applies": true,
+        "domestic_b2b": false,
+        "seller_country": "FR",
+        "buyer_country": "DE",
+        "seller_siren": null,
+        "missing": [
+          {
+            "item": "seller_siren",
+            "field": "BT-30 with schemeID 0002 (SIRENE)",
+            "message": "No SIREN found as the seller's legal registration identifier. The FR VAT number suggests SIREN 345678901.",
+            "suggested_value": "345678901"
+          }
+        ],
+        "not_checked": [
+          "category of operation (goods / services / both)",
+          "delivery address if different",
+          "option to pay VAT on debits",
+          "French XP Z12-012 platform rules and lifecycle statuses"
+        ],
+        "explanation": "French platforms (plateformes agreees) reject invoices with missing or inconsistent mandatory data. Since 1 Sep 2026 the supplier's and the client's SIREN are among the data transmitted to the tax administration for domestic B2B. This hint checks only the SIREN items.",
+        "source": "impots.gouv.fr, 'Donnees de facture a transmettre a l'administration' (art. 41 septies D annexe IV CGI): SIREN of supplier and client expected from 1 Sep 2026; see https://wsystem.dev/france-e-invoicing-2027-sme-software"
+      },
+      "rule_pack": "2026.11.1",
+      "validator": {
+        "name": "W System e-invoice validator",
+        "edition": "free",
+        "version": "0.1.0",
+        "offline": true
+      },
+      "file": "/corpus/synthetic/invalid/BR-IC-12.ubl.xml",
+      "status": "invalid"
+    }
+  ]
+}

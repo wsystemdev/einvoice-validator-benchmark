@@ -1,0 +1,12 @@
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 11: XMP Metadata: ConformanceLevel not found
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 12: XMP Metadata: ConformanceLevel contains invalid value
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 13: XMP Metadata: DocumentType not found
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 14: XMP Metadata: DocumentType invalid
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 21: XMP Metadata: DocumentFileName not found
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 19: XMP Metadata: DocumentFileName contains invalid value
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 15: XMP Metadata: Version not found
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 16: XMP Metadata: Version contains invalid value
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Error 23: Not a PDF/A-3
+[main] ERROR org.mustangproject.validator.ZUGFeRDValidator - Fatal Error 17: XML could not be extracted
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - XML could not be extracted
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Parsed PDF:invalid XML:invalid Signature:null Checksum:A110357CAEAB9BDB312806291CFCDC6A9577221B Profile:null Version:null Took:1060ms Errors:[17] ErrorIDs: []

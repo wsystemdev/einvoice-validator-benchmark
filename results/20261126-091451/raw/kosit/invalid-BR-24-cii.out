@@ -1,0 +1,34 @@
+KoSIT Validator version 1.6.3
+Loading scenarios from  file:///opt/config/scenarios.xml
+Using repository  file:///opt/config/
+
+Loaded "Validator Configuration XRechnung 3.0.2" by Coordination Office for IT Standards (KoSIT) from 2026-09-02 
+The following scenarios are available:
+  * EN16931 XRechnung (UBL Invoice)
+  * EN16931 XRechnung Extension (UBL Invoice)
+  * EN16931 XRechnung CVD (UBL Invoice)
+  * EN16931 XRechnung (UBL CreditNote)
+  * EN16931 XRechnung CVD (UBL CreditNote)
+  * EN16931 XRechnung (CII)
+  * EN16931 XRechnung Extension (CII)
+  * EN16931 XRechnung CVD (CII)
+  * EN16931 (UBL Invoice)
+  * EN16931 (UBL CreditNote)
+  * EN16931 (CII)
+
+
+Processing of 1 objects started
+Processing of 1 objects completed in 206ms
+Results:
+-------------------------------------------------------------------------------------------------------------------------------------------
+|File                                           |Schema |Schematron|Acceptance|Error/Description                                           |
+|/corpus/synthetic/invalid/BR-24.cii.xml        |   Y   |    N     |  REJECT  |[BR-24]-Each Invoice line (BG-25) shall have an Invoice line|
+|                                               |       |          |          | net amount (BT-131).;[BR-S-08]-For each different value of |
+|                                               |       |          |          |VAT category rate (BT-119) where the VAT category code (B...|
+-------------------------------------------------------------------------------------------------------------------------------------------
+Acceptable:  0  Rejected:  1
+
+
+##############################
+#     Validation failed!     #
+##############################

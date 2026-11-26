@@ -1,0 +1,24 @@
+[main] INFO com.helger.schematron.xslt.SchematronResourceXSLTCache - Compiling XSLT instance [cpPath=/xslt/ZF_250/FACTUR-X_EN16931.xslt; urlResolved=true; URL=jar:file:/opt/mustang.jar!/xslt/ZF_250/FACTUR-X_EN16931.xslt]
+[main] INFO com.helger.schematron.api.xslt.AbstractSchematronXSLTBasedResource - Applying Schematron XSLT on XML instance
+[main] INFO com.helger.schematron.xslt.SchematronResourceXSLTCache - Compiling XSLT instance [cpPath=/xslt/XR_30/XRechnung-CII-validation.xslt; urlResolved=true; URL=jar:file:/opt/mustang.jar!/xslt/XR_30/XRechnung-CII-validation.xslt]
+[main] WARN com.helger.xml.transform.LoggingTransformErrorListener - [warn] Transformation warning (net.sf.saxon.trans.XPathException: A function that computes atomic values should use xsl:sequence rather than xsl:value-of)
+[main] WARN com.helger.xml.transform.LoggingTransformErrorListener - [warn] Transformation warning (net.sf.saxon.trans.XPathException: A function that computes atomic values should use xsl:sequence rather than xsl:value-of)
+[main] INFO com.helger.schematron.api.xslt.AbstractSchematronXSLTBasedResource - Applying Schematron XSLT on XML instance
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert Business process MUST be provided.
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Notice 27: Business process MUST be provided. [ID PEPPOL-EN16931-R001] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert Seller electronic address MUST be provided
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Notice 27: Seller electronic address MUST be provided [ID PEPPOL-EN16931-R020] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert Buyer electronic address MUST be provided
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Notice 27: Buyer electronic address MUST be provided [ID PEPPOL-EN16931-R010] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert Item net price MUST equal (Gross price - Allowance amount) when gross price is provided.
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Notice 27: Item net price MUST equal (Gross price - Allowance amount) when gross price is provided. [ID PEPPOL-EN16931-R046] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert [BR-DE-15] Das Element "Buyer reference" (BT-10) muss übermittelt werden.
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Notice 27: [BR-DE-15] Das Element "Buyer reference" (BT-10) muss übermittelt werden. [ID BR-DE-15] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert [BR-DE-21] Das Element "Specification identifier" (BT-24) soll syntaktisch der Kennung des Standards XRechnung entsprechen.
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Notice 27: [BR-DE-21] Das Element "Specification identifier" (BT-24) soll syntaktisch der Kennung des Standards XRechnung entsprechen. [ID BR-DE-21] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert [BR-TMP-3] If both elements to which BT-149 and BT-150 can be mapped are present, both must be equal.
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Notice 27: [BR-TMP-3] If both elements to which BT-149 and BT-150 can be mapped are present, both must be equal. [ID BR-TMP-3] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] INFO org.mustangproject.validator.XMLValidator - FailedAssert [BR-TMP-3] If both elements to which BT-149 and BT-150 can be mapped are present, both must be equal.
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Notice 27: [BR-TMP-3] If both elements to which BT-149 and BT-150 can be mapped are present, both must be equal. [ID BR-TMP-3] from /xslt/XR_30/XRechnung-CII-validation.xslt)
+[main] WARN org.mustangproject.validator.ZUGFeRDValidator - Warning 10: Arithmetical issue:Payable total in XML is 801.78, but calculated total is -686.10 with tax basis 251.00 and with positions 251.00 = 1.00 + -1.00 + 2.00 + -1.00 + 250.00
+[main] INFO org.mustangproject.validator.ZUGFeRDValidator - Parsed PDF:absent XML:valid Signature:null Checksum:895ADAAACBD77D81994D5527410E3D27329E7E66 Profile:urn:cen.eu:en16931:2017 Version:2 Took:1551ms Errors:[27,27,27,27,27,27,27,27,10] ErrorIDs: [PEPPOL-EN16931-R001,PEPPOL-EN16931-R020,PEPPOL-EN16931-R010,PEPPOL-EN16931-R046,BR-DE-15,BR-DE-21,BR-TMP-3,BR-TMP-3]
