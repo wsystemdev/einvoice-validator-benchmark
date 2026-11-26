@@ -25,6 +25,7 @@ def sh(cmd, **kw):
 
 
 def docker(*a, **kw):
+    kw.setdefault("timeout", 3600)   # no run may hang the harness
     return sh(DOCKER + list(a), **kw)
 
 
@@ -205,6 +206,8 @@ def parse_all(outdir, cases, tools):
             base = outdir / "raw" / tool / m["id"]
             if not Path(str(base) + ".out").exists(): continue
             rc = rcs.get((tool, m['id']))
+            if rc == 124:
+                res[tool][m["id"]] = dict(verdict="crash", errors=[], warnings=[], note="timeout"); continue
             res[tool][m["id"]] = parsers.PARSERS[tool](str(base) + ".report.xml", str(base) + ".out", rc)
     return res
 
