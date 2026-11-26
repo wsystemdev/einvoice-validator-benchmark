@@ -8,7 +8,7 @@ make bench          # needs docker, curl, python3 (set DOCKER="sudo docker" if n
 make quick          # 30 files, 1 repetition, a few minutes
 ```
 
-Every number below comes from `results/2026-11-26-run1/` (raw outputs in `raw.tar.gz`, per-file results in `cases.csv`). We are a vendor of two of the compared tools, so we publish where we lose too, and we publish the exact method so you can check it.
+Every number below comes from `results/2026-11-26-run3/` (raw outputs in `raw.tar.gz`, per-file results in `cases.csv`). The earlier run in `results/2026-11-26-run1/` is the 0.1.0-beta.2 image; `results/2026-11-26-run2-prerelease/` is a pre-release check and is not released behaviour. We are a vendor of two of the compared tools, so we publish where we lose too, and we publish the exact method so you can check it.
 
 ## What is compared
 
@@ -16,7 +16,7 @@ Every number below comes from `results/2026-11-26-run1/` (raw outputs in `raw.ta
 |---|---|---|
 | KoSIT validator + XRechnung configuration | validator 1.6.3, configuration 3.0.2 release 2026-08-31 (Apache-2.0), SHA-256 pinned in `harness/fetch.sh` | Docker (Temurin 21 JRE), CLI, one process per file; plus its daemon mode for warm latency |
 | Mustang CLI | 2.26.0 (Apache-2.0), SHA-256 pinned | Docker (Temurin 21 JRE), `--action validate` |
-| W System free validator image | `ghcr.io/wsystemdev/einvoice-validator:0.1.0-beta.2`, pulled by digest `sha256:515402cc…32b9` (public) | Docker, `wsv validate`, `--network none` |
+| W System free validator image | `ghcr.io/wsystemdev/einvoice-validator:0.1.1`, pulled by digest `sha256:5c3ef39b…c523` (public) | Docker, `wsv validate`, `--network none` |
 | W System API free tier | `POST https://api.wsystem.dev/einvoice/validate`, anonymous, no key | HTTPS from the test machine; limited to the 20 free calls per IP and day, so only a 15-file subset (`harness/api_subset.txt`) |
 
 All local tools run with `--network none`. Other validators were considered; only tools that are free to run locally are included. Pull requests adding more are welcome.
@@ -39,7 +39,7 @@ A file is **correct** when the verdict matches and, for known-invalid files, eve
 |---|---:|---:|---:|---:|---:|---:|---:|
 | KoSIT | 278 | **100.0%** (278/278) | 0.0% (0/158) | 0.0% (0/120) | 100.0% (113/113) | 92.8% (258/278) | 0 |
 | Mustang | 279 | **95.0%** (265/279) | 5.7% (9/158) | 0.0% (0/121) | 95.6% (108/113) | 84.2% (235/279) | 0 |
-| W System image | 279 | **98.6%** (275/279) | 2.5% (4/158) | 0.0% (0/121) | 100.0% (113/113) | 91.8% (256/279) | 0 |
+| W System image | 279 | **100.0%** (279/279) | 0.0% (0/158) | 0.0% (0/121) | 100.0% (113/113) | 93.2% (260/279) | 0 |
 
 ### Same table on the 15 files that the API free tier could run (daily anonymous quota)
 
@@ -54,11 +54,11 @@ By corpus group (correct / files run):
 
 | Group (files) | KoSIT | Mustang | W System image | W System API |
 |---|---:|---:|---:|---:|
-| KoSIT test suite (valid) (86) | 86/86 | 82/86 | 84/86 | 2/2 |
+| KoSIT test suite (valid) (86) | 86/86 | 82/86 | 86/86 | 2/2 |
 | CEN EN 16931 examples (valid) (27) | 27/27 | 24/27 | 27/27 | 1/1 |
 | Mustang test files (3) | 3/3 | 3/3 | 3/3 | 1/1 |
 | Synthetic valid (36) | 36/36 | 36/36 | 36/36 | 2/2 |
-| Synthetic valid-by-policy, warning expected (4) | 4/4 | 2/4 | 2/4 | n/a |
+| Synthetic valid-by-policy, warning expected (4) | 4/4 | 2/4 | 4/4 | n/a |
 | Synthetic invalid (expected rule ids) (100) | 100/100 | 95/100 | 100/100 | 6/6 |
 | Format / schema failures (11) | 11/11 | 11/11 | 11/11 | 2/2 |
 | ZUGFeRD / Factur-X PDFs (12) | 11/11 | 12/12 | 12/12 | 1/1 |
@@ -69,19 +69,19 @@ By corpus group (correct / files run):
 
 | Tool | n | median ms | p95 ms | mean ms |
 |---|---:|---:|---:|---:|
-| KoSIT | 834 | 3740 | 5148 | 3951 |
-| Mustang | 837 | 1504 | 1818 | 1516 |
-| W System image | 837 | 687 | 808 | 687 |
+| KoSIT | 834 | 3766 | 4246 | 3792 |
+| Mustang | 837 | 1629 | 2137 | 1666 |
+| W System image | 837 | 1567 | 1761 | 1569 |
 
 **Warm: long-running process or batch, start-up excluded.**
 
 | Mode | n | median ms | p95 ms | mean ms | how measured |
 |---|---:|---:|---:|---:|---|
-| KoSIT daemon (HTTP, localhost) | 556 | 6.3 | 18.5 | 8.4 | client wall time per POST, passes 2-3 (pass 1 is warm-up) |
-| W System image, one process for the whole corpus | 816 | 4.0 | 20.0 | 8.4 | per-file `ms` reported by the tool (first file of each pass excluded) |
-| W System image, same, wall time per file | 3 | 12.2 | 13.5 | 12.4 | total container wall time / files (includes container start) |
-| W System API free tier (from this machine) | 14 | 214 | 656 | 346 | client wall time per request incl. network; one request per file (quota) |
-| W System API free tier, server-side | 14 | 42.5 | 307 | 178 | `Server-Timing: app;dur` header |
+| KoSIT daemon (HTTP, localhost) | 556 | 6.8 | 19.0 | 8.4 | client wall time per POST, passes 2-3 (pass 1 is warm-up) |
+| W System image, one process for the whole corpus | 816 | 4.0 | 18.0 | 6.9 | per-file `ms` reported by the tool (first file of each pass excluded) |
+| W System image, same, wall time per file | 3 | 14.8 | 21.0 | 16.8 | total container wall time / files (includes container start) |
+| W System API free tier (from this machine) | 14 | 370 | 726 | 419 | client wall time per request incl. network; one request per file (quota) |
+| W System API free tier, server-side | 14 | 82.0 | 263 | 136 | `Server-Timing: app;dur` header |
 
 Mustang has no daemon or batch mode in its CLI, so it only appears in the cold table.
 
@@ -101,10 +101,9 @@ For the rule that is actually broken (the expected rule ids), share of reported 
 
 ### Where W System loses or is not the best
 
-- **Official XRechnung CVD samples (2 files).** The W System image rejects them with `BR-CL-13`; KoSIT accepts. Cause: the W System engine applies the KoSIT severity overrides of the *Extension* scenario only, not those of the standard and CVD scenarios. Mustang rejects the same two files.
-- **XRechnung with a non-listed unit code (`BR-CL-23`, 2 files).** KoSIT accepts with a warning (official policy); the W System image rejects. Same cause. Mustang rejects too.
-- **Accuracy overall:** KoSIT is the reference and scores 278/278 (it cannot read the one PDF that has no embedded XML, so 278 files); the W System image scores 275/279. The corpus was labelled against KoSIT's published policy, so KoSIT's score is partly by construction.
-- **Cold start vs warm:** per file, a fresh process takes about 0.7 s for the W System image, 1.5 s for Mustang and 3.7 s for KoSIT (JVM start plus rule loading). Warm, KoSIT's daemon (about 6 ms median) and the W System batch mode (about 4 ms median, as reported by the tool) are the same order of magnitude; the two warm figures are measured differently (client wall time vs tool-reported time), so do not rank them against each other.
+- **The four-file gap in 0.1.0-beta.2 is fixed in 0.1.1.** Official XRechnung CVD samples (`BR-CL-13`) and standard-XRechnung files with a non-listed unit code (`BR-CL-23`) are now accepted as KoSIT does (warning, not error). Mustang still rejects those four files. The pre-release run in `results/2026-11-26-run2-prerelease/` showed the same fix before the tag; it is not released behaviour.
+- **Accuracy overall:** KoSIT is the official XRechnung reference and scores 278/278 (it cannot read the one PDF that has no embedded XML, so 278 files). The W System image scores 279/279 on the full corpus, including that PDF. The corpus was labelled against KoSIT's published policy, so KoSIT's score is partly by construction.
+- **Cold start vs warm:** per file, a fresh process takes about 1.6 s for the W System image, 1.6 s for Mustang and 3.8 s for KoSIT (JVM start plus rule loading). The 0.1.1 image is slower on this cold path than 0.1.0-beta.2 was in run 1 (about 0.7 s), because each check now starts a separate rule-engine worker. Warm, KoSIT's daemon (about 7 ms median) and the W System batch mode (about 4 ms median, as reported by the tool) are the same order of magnitude; the two warm figures are measured differently (client wall time vs tool-reported time), so do not rank them against each other.
 - **The API free tier** is limited to 20 calls a day per IP, so it is evaluated on 15 files only; its latency includes the network round trip from the test machine.
 - Mustang covers more ZUGFeRD/Factur-X profiles and PDF/A checks than any other tool here; those are out of scope of this corpus and therefore not credited.
 
@@ -114,11 +113,11 @@ For the rule that is actually broken (the expected rule ids), share of reported 
 - Warm: KoSIT daemon, HTTP on localhost, 3 passes, first pass dropped; W System image, one process validating the whole corpus, per-file time as reported by the tool (first file of each pass dropped); W System API, one request per file.
 - The API accuracy table is 15/15; the API latency row is n=14 because one file (`format-FMT-wrong-root`) returned HTTP 400, and only HTTP 200 responses are timed.
 - The test machine is shared and not isolated (load average at start/end is in the report). Absolute numbers are indicative; compare tools within one run.
-- The harness gives every file run a hard timeout (180 s by default, a timeout scores as no result). No file in the corpus is pathological (the heaviest synthetic file has 50 lines) and the slowest run in the published results took 6.2 s, so no timeout was hit. Inputs designed to stress a validator (for example very many lines) are deliberately not part of the timing set.
+- The harness gives every file run a hard timeout (180 s by default, a timeout scores as no result). No file in the corpus is pathological (the heaviest synthetic file has 50 lines) and the slowest run in these published results took 4.8 s, so no timeout was hit. Inputs designed to stress a validator (for example very many lines) are deliberately not part of the timing set.
 
 ## Hardware and environment of the published run
 
-See `results/2026-11-26-run1/REPORT.md` (CPU, cores, RAM, kernel, Docker, Java, image ids, load average) and `meta.json`.
+See `results/2026-11-26-run3/REPORT.md` (CPU, cores, RAM, kernel, Docker, Java, image ids, load average) and `meta.json`.
 
 ## Repository layout
 

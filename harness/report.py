@@ -3,7 +3,7 @@ import csv, io, json, re, statistics
 from collections import Counter, defaultdict
 
 TOOL_LABEL = {"kosit": "KoSIT validator 1.6.3 (+XRechnung config 2026-08-31)", "mustang": "Mustang CLI 2.26.0",
-              "wsv": "W System free validator image 0.1.0-beta.2", "api": "W System API free tier (anonymous)"}
+              "wsv": "W System free validator image 0.1.1", "api": "W System API free tier (anonymous)"}
 SHORT = {"kosit": "KoSIT", "mustang": "Mustang", "wsv": "W System image", "api": "W System API"}
 GERMAN = re.compile(r"\b(und|der|die|das|eine|ein|muss|müssen|soll|sollte|nicht|wenn|Rechnung|Angabe|enthalten|darf|oder)\b", re.I)
 

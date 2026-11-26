@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "harness"))
 import parsers, report  # noqa: E402
 
 DOCKER = shlex.split(os.environ.get("DOCKER", "docker"))
-WSV_IMAGE_PINNED = "ghcr.io/wsystemdev/einvoice-validator@sha256:515402cc3d8673f2bd1177953bdee2b1a9b0dc48abbcda0bc94d8be6909532b9"  # = :0.1.0-beta.2
+WSV_IMAGE_PINNED = "ghcr.io/wsystemdev/einvoice-validator@sha256:5c3ef39b27ab447d68a7ec03cdb48f7f11cc7fd77c0a3b1aa3b84474c248b523"  # = :0.1.1
 WSV_IMAGE = os.environ.get("WSV_IMAGE", WSV_IMAGE_PINNED)  # override to benchmark another build (e.g. a locally built pre-release image); not pulled
 IMAGES = {"kosit": "einvoice-bench/kosit:local", "mustang": "einvoice-bench/mustang:local", "wsv": WSV_IMAGE}
 API_URL = "https://api.wsystem.dev/einvoice/validate"
