@@ -1,0 +1,15 @@
+kosit-standard-01.01a-INVOICE_ubl
+kosit-standard-02.01a-INVOICE_uncefact
+cen-ubl-ubl-tc434-example3
+mustang-invalidXRV30_BR-DEC-23
+valid-v01_xr_simple_19-ubl
+valid-v10_en_reverse_charge_AE-cii
+invalid-BR-CO-16-ubl
+invalid-BR-CO-10-cii
+invalid-BR-DE-15-ubl
+invalid-BR-S-02-cii
+invalid-MULTI-3-ubl
+invalid-BR-06-cii
+format-FMT-unknown-element-ubl
+format-FMT-wrong-root
+pdf-invalid-BR-CO-16

@@ -1,0 +1,5 @@
+# KoSIT validator 1.6.3 + XRechnung configuration 3.0.2 (release 2026-08-31), Apache-2.0 both.
+FROM eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+COPY vendor/validator-1.6.3-standalone.jar /opt/validator.jar
+COPY vendor/kosit-config /opt/config
+COPY harness/adapters /adapters

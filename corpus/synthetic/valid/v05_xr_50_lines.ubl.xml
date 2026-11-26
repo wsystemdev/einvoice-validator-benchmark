@@ -1,0 +1,660 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+  <cbc:ID>RE-2026-0001</cbc:ID>
+  <cbc:IssueDate>2026-03-14</cbc:IssueDate>
+  <cbc:DueDate>2026-04-13</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cbc:BuyerReference>04011000-12345-03</cbc:BuyerReference>
+  <cac:AccountingSupplierParty><cac:Party>
+    <cbc:EndpointID schemeID="EM">rechnung@beispiel-maschinenbau.example</cbc:EndpointID>
+    <cac:PostalAddress>
+      <cbc:StreetName>Musterstrasse 12</cbc:StreetName>
+      <cbc:CityName>Berlin</cbc:CityName>
+      <cbc:PostalZone>10115</cbc:PostalZone>
+      <cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country>
+    </cac:PostalAddress>
+    <cac:PartyTaxScheme><cbc:CompanyID>DE123456789</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+    <cac:PartyLegalEntity><cbc:RegistrationName>Beispiel Maschinenbau GmbH</cbc:RegistrationName></cac:PartyLegalEntity>
+    <cac:Contact>
+      <cbc:Name>Erika Mustermann</cbc:Name>
+      <cbc:Telephone>+49 30 1234567</cbc:Telephone>
+      <cbc:ElectronicMail>rechnung@beispiel-maschinenbau.example</cbc:ElectronicMail>
+    </cac:Contact>
+  </cac:Party></cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty><cac:Party>
+    <cbc:EndpointID schemeID="EM">einkauf@stadtwerke-beispielstadt.example</cbc:EndpointID>
+    <cac:PostalAddress>
+      <cbc:StreetName>Rathausplatz 1</cbc:StreetName>
+      <cbc:CityName>Hamburg</cbc:CityName>
+      <cbc:PostalZone>20095</cbc:PostalZone>
+      <cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country>
+    </cac:PostalAddress>
+    <cac:PartyLegalEntity><cbc:RegistrationName>Stadtwerke Beispielstadt AöR</cbc:RegistrationName></cac:PartyLegalEntity>
+  </cac:Party></cac:AccountingCustomerParty>
+  <cac:Delivery>
+    <cbc:ActualDeliveryDate>2026-03-10</cbc:ActualDeliveryDate>
+  </cac:Delivery>
+  <cac:PaymentMeans>
+    <cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>
+    <cac:PayeeFinancialAccount><cbc:ID>DE89370400440532013000</cbc:ID></cac:PayeeFinancialAccount>
+  </cac:PaymentMeans>
+  <cac:PaymentTerms><cbc:Note>Zahlbar innerhalb von 30 Tagen ohne Abzug / Payable within 30 days.</cbc:Note></cac:PaymentTerms>
+  <cac:TaxTotal><cbc:TaxAmount currencyID="EUR">8972.13</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="EUR">47221.75</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="EUR">8972.13</cbc:TaxAmount>
+      <cac:TaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">47221.75</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="EUR">47221.75</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="EUR">56193.88</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="EUR">56193.88</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">1</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">4.37</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 01</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">4.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>2</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">2</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">10.74</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 02</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">5.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>3</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">3</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">19.11</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 03</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">6.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>4</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">4</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">29.48</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 04</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">7.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>5</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">5</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">41.85</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 05</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">8.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>6</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">6</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">56.22</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 06</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">9.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>7</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">7</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">72.59</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 07</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">10.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>8</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">8</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">90.96</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 08</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">11.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>9</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">9</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">111.33</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 09</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">12.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>10</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">10</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">133.70</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 10</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">13.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>11</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">11</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">158.07</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 11</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">14.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>12</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">12</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">184.44</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 12</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">15.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>13</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">13</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">212.81</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 13</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">16.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>14</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">14</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">243.18</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 14</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">17.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>15</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">15</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">275.55</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 15</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">18.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>16</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">16</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">309.92</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 16</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">19.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>17</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">17</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">346.29</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 17</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">20.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>18</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">18</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">384.66</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 18</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">21.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>19</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">19</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">425.03</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 19</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">22.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>20</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">20</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">467.40</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 20</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">23.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>21</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">21</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">511.77</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 21</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">24.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>22</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">22</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">558.14</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 22</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">25.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>23</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">23</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">606.51</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 23</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">26.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>24</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">24</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">656.88</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 24</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">27.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>25</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">25</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">709.25</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 25</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">28.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>26</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">26</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">763.62</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 26</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">29.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>27</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">27</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">819.99</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 27</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">30.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>28</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">28</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">878.36</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 28</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">31.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>29</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">29</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">938.73</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 29</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">32.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>30</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">30</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1001.10</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 30</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">33.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>31</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">31</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1065.47</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 31</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">34.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>32</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">32</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1131.84</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 32</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">35.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>33</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">33</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1200.21</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 33</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">36.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>34</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">34</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1270.58</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 34</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">37.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>35</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">35</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1342.95</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 35</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">38.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>36</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">36</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1417.32</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 36</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">39.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>37</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">37</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1493.69</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 37</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">40.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>38</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">38</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1572.06</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 38</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">41.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>39</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">39</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1652.43</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 39</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">42.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>40</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">40</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1734.80</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 40</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">43.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>41</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">41</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1819.17</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 41</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">44.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>42</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">42</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1905.54</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 42</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">45.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>43</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">43</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1993.91</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 43</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">46.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>44</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">44</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">2084.28</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 44</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">47.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>45</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">45</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">2176.65</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 45</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">48.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>46</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">46</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">2271.02</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 46</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">49.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>47</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">47</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">2367.39</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 47</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">50.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>48</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">48</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">2465.76</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 48</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">51.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>49</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">49</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">2566.13</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 49</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">52.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>50</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">50</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">2668.50</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Position 50</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">53.37</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+</Invoice>

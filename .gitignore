@@ -1,0 +1,4 @@
+vendor/
+results/*/work/
+__pycache__/
+*.pyc
