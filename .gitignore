@@ -5,3 +5,6 @@ __pycache__/
 
 # ad-hoc runs (make quick / default --out) are not published results
 results/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9]/
+
+# unpacked raw outputs; the published copy is results/*/raw.tar.gz
+results/*/raw/

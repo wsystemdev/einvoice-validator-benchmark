@@ -1,0 +1,26 @@
+einvoice-validator-benchmark
+Copyright 2026 W System
+
+The harness, tools, synthetic corpus files and published results are licensed
+under the Apache License, Version 2.0 (see LICENSE).
+
+This repository also redistributes unchanged third-party test files under their
+own licences (texts in corpus/LICENSES/, per-file source and licence in
+corpus/manifest.json):
+
+- corpus/official/kosit-xrechnung-testsuite/: XRechnung test suite by KoSIT
+  (https://github.com/itplr-kosit/xrechnung-testsuite), release v2026-08-31,
+  Apache License 2.0.
+- corpus/official/cen-en16931-examples/: EN 16931 example invoices from
+  https://github.com/ConnectingEurope/eInvoicing-EN16931 (commit b17b269),
+  European Union Public Licence (EUPL) v1.2. Each file keeps its EUPL header;
+  only the file names were changed.
+- corpus/official/mustang-validator-tests/: test files from Mustangproject
+  (https://github.com/ZUGFeRD/mustangproject, tag core-2.26.0), Apache License 2.0.
+  See corpus/LICENSES/NOTICE_mustangproject.txt.
+- corpus/synthetic/pdf/: our synthetic CII embedded with Mustang CLI 2.26.0 into
+  Mustangproject's sample PDF/A-3 carrier (Apache License 2.0); the carrier was
+  modified by embedding the XML.
+
+Third-party validators (KoSIT validator, XRechnung configuration, Mustang CLI)
+are not included; harness/fetch.sh downloads them at run time.

@@ -10,6 +10,8 @@ make quick          # 30 files, 1 repetition, a few minutes
 
 Every number below comes from `results/2026-11-26-run3/` (raw outputs in `raw.tar.gz`, per-file results in `cases.csv`). The earlier run in `results/2026-11-26-run1/` is the 0.1.0-beta.2 image; `results/2026-11-26-run2-prerelease/` is a pre-release check and is not released behaviour. We are a vendor of two of the compared tools, so we publish where we lose too, and we publish the exact method so you can check it.
 
+**Run 3 in short (2026-11-26, W System free image 0.1.1):** the W System image is correct on 279/279 files. On the 278 files that KoSIT validator 1.6.3 can read, it gives the same valid/invalid verdict as KoSIT on every file (0 verdict differences). The reported rule ids differ on 16 files, all of them schema or well-formedness failures: on 12 files that fail the XML Schema the W System image reports the Schematron rule ids in addition to `XSD`, and on 4 files that are empty, plain text or not well-formed XML, KoSIT reports a generic error while the W System image reports an input error without a rule id. The one file KoSIT cannot read is a PDF with no embedded XML. Source: `results/2026-11-26-run3/cases.csv`.
+
 ## What is compared
 
 | Tool | Version (pinned) | How it runs |
@@ -115,6 +117,26 @@ For the rule that is actually broken (the expected rule ids), share of reported 
 - The test machine is shared and not isolated (load average at start/end is in the report). Absolute numbers are indicative; compare tools within one run.
 - The harness gives every file run a hard timeout (180 s by default, a timeout scores as no result). No file in the corpus is pathological (the heaviest synthetic file has 50 lines) and the slowest run in these published results took 4.8 s, so no timeout was hit. Inputs designed to stress a validator (for example very many lines) are deliberately not part of the timing set.
 
+## Reproduce run 3
+
+Needs Docker, curl, git and Python 3 (standard library only). On Linux, set `DOCKER="sudo docker"` if your user is not in the `docker` group.
+
+```
+git clone https://github.com/wsystemdev/einvoice-validator-benchmark
+cd einvoice-validator-benchmark
+make verify                                            # 279 files checked, 0 mismatches
+python3 harness/bench.py --reps 3 --out results/my-run  # same as `make bench`, with a named output folder
+```
+
+What the run does:
+
+1. `harness/fetch.sh` downloads KoSIT validator 1.6.3, the XRechnung 3.0.2 configuration (release 2026-08-31) and Mustang CLI 2.26.0 into `vendor/` and checks each SHA-256.
+2. It builds two local images (`harness/docker/Dockerfile.kosit`, `Dockerfile.mustang`) and pulls the W System free image by digest: `ghcr.io/wsystemdev/einvoice-validator@sha256:5c3ef39b27ab447d68a7ec03cdb48f7f11cc7fd77c0a3b1aa3b84474c248b523`, which is the tag `0.1.1`.
+3. It runs every corpus file through each local tool with `--network none` (3 repetitions for cold latency), then the warm modes, then the 15-file API subset.
+4. It writes `REPORT.md`, `cases.csv`, `results.json`, `meta.json` and the raw tool outputs (`raw/`) into the output folder.
+
+Compare `results/my-run/cases.csv` with `results/2026-11-26-run3/cases.csv`: verdicts and rule ids should match; latencies depend on your machine. The API free tier allows 20 anonymous calls per IP and day; to skip it, add `--tools kosit,mustang,wsv`. To look at the published raw outputs, run `tar xzf results/2026-11-26-run3/raw.tar.gz -C results/2026-11-26-run3` (the unpacked `raw/` folders are git-ignored). `meta.json` of run 3 records harness commit `001f2ce`; the image pin and tool label above were committed right after the run in `cdaacd0`, so run from `cdaacd0` or later.
+
 ## Hardware and environment of the published run
 
 See `results/2026-11-26-run3/REPORT.md` (CPU, cores, RAM, kernel, Docker, Java, image ids, load average) and `meta.json`.
@@ -135,4 +157,4 @@ Only EN 16931 and XRechnung 3.0 rules are in scope. Peppol BIS Billing 3 rules, 
 
 ## Licence
 
-Apache-2.0 for the harness and synthetic files. Official corpus files keep their upstream licences (see above).
+Apache-2.0 for the harness and synthetic files (`LICENSE`, `NOTICE`). Official corpus files keep their upstream licences: Apache-2.0 for the KoSIT XRechnung test suite and the Mustang files, EUPL-1.2 for the CEN EN 16931 examples. Licence texts and the Mustang NOTICE are in `corpus/LICENSES/`.
